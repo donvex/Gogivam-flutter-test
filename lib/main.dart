@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Gogivam test ',
+      title: 'Gogivam test flutter',
       theme: ThemeData(
         // This is the theme of your application.
         //

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../layout/layout.dart';
 import 'widgets/metric-layout.dart';
+import 'widgets/line-chart.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -80,6 +81,9 @@ class DashboardPage extends StatelessWidget {
                 }
               },
             ),
+            const SizedBox(height: 32),
+            // Line Chart Component
+            const SalesRevenueLineChart(),
           ],
         ),
       ),

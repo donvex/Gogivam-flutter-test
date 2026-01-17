@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../layout/layout.dart';
 import 'widgets/metric-layout.dart';
 import 'widgets/line-chart.dart';
+import 'widgets/bar-chart.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -82,8 +83,37 @@ class DashboardPage extends StatelessWidget {
               },
             ),
             const SizedBox(height: 32),
-            // Line Chart Component
-            const SalesRevenueLineChart(),
+            // Charts Section
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final isWeb = constraints.maxWidth > 1200;
+
+                if (isWeb) {
+                  // Desktop: Side by side charts
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Expanded(
+                        child: SalesRevenueLineChart(),
+                      ),
+                      const SizedBox(width: 24),
+                      const Expanded(
+                        child: SalesBarChart(),
+                      ),
+                    ],
+                  );
+                } else {
+                  // Mobile/Tablet: Stacked charts
+                  return const Column(
+                    children: [
+                      SalesRevenueLineChart(),
+                      SizedBox(height: 24),
+                      SalesBarChart(),
+                    ],
+                  );
+                }
+              },
+            ),
           ],
         ),
       ),

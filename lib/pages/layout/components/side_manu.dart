@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
 class SideMenu extends StatefulWidget {
-  const SideMenu({super.key});
+  final VoidCallback? onClose;
+  final bool isMobile;
+
+  const SideMenu({
+    super.key,
+    this.onClose,
+    this.isMobile = false,
+  });
 
   @override
   State<SideMenu> createState() => _SideMenuState();
@@ -14,6 +21,7 @@ class _SideMenuState extends State<SideMenu> {
   Widget build(BuildContext context) {
     return Container(
       width: 250,
+      height: widget.isMobile ? MediaQuery.of(context).size.height : null,
       decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: [
@@ -30,12 +38,36 @@ class _SideMenuState extends State<SideMenu> {
           Container(
             height: 80,
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Center(
-              child: Image.asset(
-                'assets/logo.jpeg',
-                height: 50,
-                fit: BoxFit.contain,
-              ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: Image.asset(
+                      'assets/logo.jpeg',
+                      height: 50,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+                // Close button for mobile
+                if (widget.isMobile && widget.onClose != null)
+                  GestureDetector(
+                    onTap: widget.onClose,
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Icon(
+                        Icons.close,
+                        size: 18,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
 
@@ -98,6 +130,11 @@ class _SideMenuState extends State<SideMenu> {
     setState(() {
       selectedItem = item;
     });
+
+    // Close mobile menu when item is selected
+    if (widget.isMobile && widget.onClose != null) {
+      widget.onClose!();
+    }
 
     // Handle navigation here
     switch (item) {

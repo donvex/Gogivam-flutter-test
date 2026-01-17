@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
 class NavBar extends StatefulWidget {
-  const NavBar({super.key});
+  final VoidCallback? onMenuTap;
+  final bool showMenuButton;
+
+  const NavBar({
+    super.key,
+    this.onMenuTap,
+    this.showMenuButton = false,
+  });
 
   @override
   State<NavBar> createState() => _NavBarState();
@@ -64,6 +71,30 @@ class _NavBarState extends State<NavBar> with TickerProviderStateMixin {
             ),
             child: Row(
               children: [
+                // Mobile left menu button
+                if (isMobile && widget.showMenuButton) ...[
+                  GestureDetector(
+                    onTap: widget.onMenuTap,
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF9FAFB),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: const Color(0xFFE5E7EB),
+                          width: 1,
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.menu,
+                        color: Color(0xFF374151),
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                ],
                 // Left side - App Title
                 Text(
                   'GOGIVAM',

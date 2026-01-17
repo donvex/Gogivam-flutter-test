@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../layout/layout.dart';
+import 'widgets/metric-layout.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -7,14 +8,79 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppLayout(
-      child: const Center(
-        child: Text(
-          'Dashboard',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF1F2937),
-          ),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Dashboard',
+              style: TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1F2937),
+              ),
+            ),
+            const SizedBox(height: 24),
+            // Responsive metrics layout
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final isWeb = constraints.maxWidth > 800;
+
+                const metrics = [
+                  MetricWidget(
+                    iconColor: Colors.red,
+                    icon: Icons.trending_up,
+                    value: '250K',
+                    label: 'Sales',
+                  ),
+                  MetricWidget(
+                    iconColor: Colors.blue,
+                    icon: Icons.people,
+                    value: '24M',
+                    label: 'Customers',
+                  ),
+                  MetricWidget(
+                    iconColor: Colors.orange,
+                    icon: Icons.inventory,
+                    value: '15K',
+                    label: 'Products',
+                  ),
+                  MetricWidget(
+                    iconColor: Colors.green,
+                    icon: Icons.attach_money,
+                    value: '180M',
+                    label: 'Revenue',
+                  ),
+                ];
+
+                if (isWeb) {
+                  // Web: Single row
+                  return Row(
+                    children: metrics
+                        .map((metric) => Expanded(
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8),
+                                child: metric,
+                              ),
+                            ))
+                        .toList(),
+                  );
+                } else {
+                  // Mobile: Column
+                  return Column(
+                    children: metrics
+                        .map((metric) => Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: metric,
+                            ))
+                        .toList(),
+                  );
+                }
+              },
+            ),
+          ],
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'components/navbar.dart';
+import 'components/side_manu.dart';
 
 class AppLayout extends StatelessWidget {
   final Widget child;
@@ -10,13 +11,25 @@ class AppLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF9FAFB),
-      body: Column(
+      body: Row(
         children: [
-          // Navbar
-          const NavBar(),
+          // Sidebar - Full height
+          const SideMenu(),
           // Main content area
           Expanded(
-            child: child,
+            child: Column(
+              children: [
+                // Navbar
+                const NavBar(),
+                // Content area
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(24),
+                    child: child,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

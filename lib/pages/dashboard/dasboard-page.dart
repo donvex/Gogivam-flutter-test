@@ -3,6 +3,7 @@ import '../layout/layout.dart';
 import 'widgets/metric-layout.dart';
 import 'widgets/line-chart.dart';
 import 'widgets/bar-chart.dart';
+import 'component/order-table.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -10,7 +11,7 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppLayout(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,17 +91,19 @@ class DashboardPage extends StatelessWidget {
 
                 if (isWeb) {
                   // Desktop: Side by side charts
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Expanded(
-                        child: SalesRevenueLineChart(),
-                      ),
-                      const SizedBox(width: 24),
-                      const Expanded(
-                        child: SalesBarChart(),
-                      ),
-                    ],
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Expanded(
+                          child: SalesRevenueLineChart(),
+                        ),
+                        const SizedBox(width: 24),
+                        const Expanded(
+                          child: SalesBarChart(),
+                        ),
+                      ],
+                    ),
                   );
                 } else {
                   // Mobile/Tablet: Stacked charts
@@ -114,6 +117,9 @@ class DashboardPage extends StatelessWidget {
                 }
               },
             ),
+            const SizedBox(height: 32),
+            // Order Table Section
+            const OrderTable(),
           ],
         ),
       ),

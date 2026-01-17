@@ -34,7 +34,7 @@ class _AppLayoutState extends State<AppLayout> {
 
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: const Color(0xFFF9FAFB),
+      backgroundColor: Colors.grey.withOpacity(0.05),
       body: Stack(
         children: [
           Row(
@@ -53,6 +53,9 @@ class _AppLayoutState extends State<AppLayout> {
                     // Content area
                     Expanded(
                       child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.grey.withOpacity(0.3),
+                        ),
                         padding: EdgeInsets.all(isMobile ? 16 : 24),
                         child: widget.child,
                       ),

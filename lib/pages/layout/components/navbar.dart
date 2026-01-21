@@ -135,7 +135,7 @@ class _NavBarState extends State<NavBar> with TickerProviderStateMixin {
             // Admin Avatar
             _buildAvatar(),
           ],
-          // Mobile view - show only avatar and menu button
+          // Mobile view - show only avatar and menu
           if (isMobile) ...[
             _buildAvatar(),
             const SizedBox(width: 12),

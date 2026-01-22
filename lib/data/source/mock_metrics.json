@@ -1,0 +1,70 @@
+{
+  "metrics": [
+    {
+      "id": "METRIC_SALES",
+      "label": "Sales",
+      "value": "250K",
+      "icon": "trending_up",
+      "iconColor": "#EF4444",
+      "type": "sales",
+      "lastUpdated": "2026-01-22T08:00:00Z",
+      "numericValue": 250000,
+      "unit": "USD"
+    },
+    {
+      "id": "METRIC_CUSTOMERS",
+      "label": "Customers",
+      "value": "24M",
+      "icon": "people",
+      "iconColor": "#3B82F6",
+      "type": "customers",
+      "lastUpdated": "2026-01-22T08:00:00Z",
+      "numericValue": 24000000,
+      "unit": "count"
+    },
+    {
+      "id": "METRIC_PRODUCTS",
+      "label": "Products",
+      "value": "15K",
+      "icon": "inventory",
+      "iconColor": "#F59E0B",
+      "type": "products",
+      "lastUpdated": "2026-01-22T08:00:00Z",
+      "numericValue": 15000,
+      "unit": "count"
+    },
+    {
+      "id": "METRIC_REVENUE",
+      "label": "Revenue",
+      "value": "1.2M",
+      "icon": "attach_money",
+      "iconColor": "#10B981",
+      "type": "revenue",
+      "lastUpdated": "2026-01-22T08:00:00Z",
+      "numericValue": 1200000,
+      "unit": "USD"
+    },
+    {
+      "id": "METRIC_ORDERS",
+      "label": "Orders",
+      "value": "8.5K",
+      "icon": "receipt",
+      "iconColor": "#8B5CF6",
+      "type": "orders",
+      "lastUpdated": "2026-01-22T08:00:00Z",
+      "numericValue": 8500,
+      "unit": "count"
+    },
+    {
+      "id": "METRIC_GROWTH",
+      "label": "Growth",
+      "value": "+12%",
+      "icon": "trending_up",
+      "iconColor": "#06B6D4",
+      "type": "performance",
+      "lastUpdated": "2026-01-22T08:00:00Z",
+      "numericValue": 12,
+      "unit": "percent"
+    }
+  ]
+}

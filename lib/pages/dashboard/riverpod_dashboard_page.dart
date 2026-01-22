@@ -6,6 +6,8 @@ import 'widgets/riverpod_line_chart.dart';
 import 'widgets/riverpod_bar_chart.dart';
 import 'widgets/chart_period_filter_tags.dart';
 import 'component/riverpod_order_table.dart';
+import '../../providers/dashboard/dashboard_providers.dart';
+import '../../providers/dashboard/chart_filter_provider.dart';
 
 class RiverpodDashboardPage extends ConsumerWidget {
   const RiverpodDashboardPage({super.key});
@@ -13,20 +15,35 @@ class RiverpodDashboardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AppLayout(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Dashboard',
-              style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2937),
+      child: RefreshIndicator(
+        onRefresh: () async {
+          // Refresh all dashboard data
+          await Future.wait([
+            ref.refresh(dashboardMetricsProvider.future),
+            ref.refresh(salesChartDataProvider(
+              period: ref.read(chartFilterProvider),
+            ).future),
+            ref.refresh(countrySalesChartDataProvider(
+              period: ref.read(chartFilterProvider),
+            ).future),
+            ref.refresh(recentOrdersProvider(limit: 10).future),
+          ]);
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Dashboard',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF1F2937),
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
+              const SizedBox(height: 24),
             // Responsive metrics layout with Riverpod
             LayoutBuilder(
               builder: (context, constraints) {
@@ -126,7 +143,8 @@ class RiverpodDashboardPage extends ConsumerWidget {
             const SizedBox(height: 32),
             // Order Table Section with Riverpod
             const RiverpodOrderTable(),
-          ],
+            ],
+          ),
         ),
       ),
     );

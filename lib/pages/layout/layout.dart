@@ -64,25 +64,86 @@ class _AppLayoutState extends State<AppLayout> {
               if (!isMobile) const SideMenu(),
               // Main content area
               Expanded(
-                child: Column(
-                  children: [
-                    // Navbar with menu button for mobile
-                    NavBar(
-                      onMenuTap: isMobile ? _toggleSideMenu : null,
-                      onRightMenuTap: isMobile ? _toggleRightMenu : null,
-                      showMenuButton: isMobile,
-                    ),
-                    // Content area
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                        ),
-                        padding: EdgeInsets.all(isMobile ? 16 : 24),
-                        child: widget.child,
+                child: GestureDetector(
+                  // Add swipe gesture detection for mobile
+                  onHorizontalDragStart: isMobile
+                      ? (details) {
+                          // Track starting position for swipe detection
+                        }
+                      : null,
+                  onHorizontalDragUpdate: isMobile
+                      ? (details) {
+                          final screenWidth = MediaQuery.of(context).size.width;
+
+                          // Detect swipe from left edge to right (open left menu)
+                          if (details.primaryDelta! > 3 &&
+                              details.globalPosition.dx < 50 &&
+                              !_isSideMenuOpen &&
+                              !_isRightMenuOpen) {
+                            _toggleSideMenu();
+                          }
+                          // Detect swipe from right edge to left (open right menu)
+                          else if (details.primaryDelta! < -3 &&
+                              details.globalPosition.dx > screenWidth - 50 &&
+                              !_isRightMenuOpen &&
+                              !_isSideMenuOpen) {
+                            _toggleRightMenu();
+                          }
+                          // Detect swipe from right to left when left menu is open (close left menu)
+                          else if (details.primaryDelta! < -3 &&
+                              _isSideMenuOpen) {
+                            _closeSideMenu();
+                          }
+                          // Detect swipe from left to right when right menu is open (close right menu)
+                          else if (details.primaryDelta! > 3 &&
+                              _isRightMenuOpen) {
+                            _closeRightMenu();
+                          }
+                        }
+                      : null,
+                  onHorizontalDragEnd: isMobile
+                      ? (details) {
+                          // Handle drag end - velocity-based actions
+                          final velocity = details.velocity.pixelsPerSecond.dx;
+
+                          // Fast swipe right - open left menu or close right menu
+                          if (velocity > 500) {
+                            if (_isRightMenuOpen) {
+                              _closeRightMenu();
+                            } else if (!_isSideMenuOpen) {
+                              _toggleSideMenu();
+                            }
+                          }
+                          // Fast swipe left - open right menu or close left menu
+                          else if (velocity < -500) {
+                            if (_isSideMenuOpen) {
+                              _closeSideMenu();
+                            } else if (!_isRightMenuOpen) {
+                              _toggleRightMenu();
+                            }
+                          }
+                        }
+                      : null,
+                  child: Column(
+                    children: [
+                      // Navbar with menu button for mobile
+                      NavBar(
+                        onMenuTap: isMobile ? _toggleSideMenu : null,
+                        onRightMenuTap: isMobile ? _toggleRightMenu : null,
+                        showMenuButton: isMobile,
                       ),
-                    ),
-                  ],
+                      // Content area
+                      Expanded(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.grey.withOpacity(0.3),
+                          ),
+                          padding: EdgeInsets.all(isMobile ? 16 : 24),
+                          child: widget.child,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

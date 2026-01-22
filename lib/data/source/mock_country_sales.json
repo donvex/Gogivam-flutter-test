@@ -1,0 +1,88 @@
+{
+  "countries": [
+    {
+      "id": "COUNTRY_US",
+      "countryName": "United States",
+      "salesAmount": 125000,
+      "orderCount": 450,
+      "lastUpdate": "2026-01-22T10:30:00Z"
+    },
+    {
+      "id": "COUNTRY_GB",
+      "countryName": "United Kingdom",
+      "salesAmount": 89000,
+      "orderCount": 320,
+      "lastUpdate": "2026-01-22T09:15:00Z"
+    },
+    {
+      "id": "COUNTRY_CA",
+      "countryName": "Canada",
+      "salesAmount": 67000,
+      "orderCount": 280,
+      "lastUpdate": "2026-01-22T08:45:00Z"
+    },
+    {
+      "id": "COUNTRY_AU",
+      "countryName": "Australia",
+      "salesAmount": 54000,
+      "orderCount": 210,
+      "lastUpdate": "2026-01-22T07:20:00Z"
+    },
+    {
+      "id": "COUNTRY_DE",
+      "countryName": "Germany",
+      "salesAmount": 43000,
+      "orderCount": 185,
+      "lastUpdate": "2026-01-22T06:30:00Z"
+    },
+    {
+      "id": "COUNTRY_FR",
+      "countryName": "France",
+      "salesAmount": 38000,
+      "orderCount": 160,
+      "lastUpdate": "2026-01-22T05:50:00Z"
+    },
+    {
+      "id": "COUNTRY_JP",
+      "countryName": "Japan",
+      "salesAmount": 35000,
+      "orderCount": 140,
+      "lastUpdate": "2026-01-22T04:15:00Z"
+    },
+    {
+      "id": "COUNTRY_BR",
+      "countryName": "Brazil",
+      "salesAmount": 29000,
+      "orderCount": 125,
+      "lastUpdate": "2026-01-22T03:40:00Z"
+    },
+    {
+      "id": "COUNTRY_IT",
+      "countryName": "Italy",
+      "salesAmount": 25000,
+      "orderCount": 110,
+      "lastUpdate": "2026-01-22T02:55:00Z"
+    },
+    {
+      "id": "COUNTRY_ES",
+      "countryName": "Spain",
+      "salesAmount": 21000,
+      "orderCount": 95,
+      "lastUpdate": "2026-01-22T02:10:00Z"
+    },
+    {
+      "id": "COUNTRY_NL",
+      "countryName": "Netherlands",
+      "salesAmount": 18000,
+      "orderCount": 85,
+      "lastUpdate": "2026-01-22T01:30:00Z"
+    },
+    {
+      "id": "COUNTRY_SE",
+      "countryName": "Sweden",
+      "salesAmount": 15000,
+      "orderCount": 70,
+      "lastUpdate": "2026-01-22T00:45:00Z"
+    }
+  ]
+}

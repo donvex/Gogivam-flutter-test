@@ -1,0 +1,166 @@
+{
+  "salesData": [
+    {
+      "id": "SALES_2026_01",
+      "period": "Jan",
+      "salesAmount": 45000,
+      "revenueAmount": 75000,
+      "date": "2026-01-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_12",
+      "period": "Dec",
+      "salesAmount": 40000,
+      "revenueAmount": 68000,
+      "date": "2025-12-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_11",
+      "period": "Nov",
+      "salesAmount": 35000,
+      "revenueAmount": 60000,
+      "date": "2025-11-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_10",
+      "period": "Oct",
+      "salesAmount": 30000,
+      "revenueAmount": 55000,
+      "date": "2025-10-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_09",
+      "period": "Sep",
+      "salesAmount": 28000,
+      "revenueAmount": 48000,
+      "date": "2025-09-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_08",
+      "period": "Aug",
+      "salesAmount": 25000,
+      "revenueAmount": 42000,
+      "date": "2025-08-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_07",
+      "period": "Jul",
+      "salesAmount": 22000,
+      "revenueAmount": 38000,
+      "date": "2025-07-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_06",
+      "period": "Jun",
+      "salesAmount": 20000,
+      "revenueAmount": 35000,
+      "date": "2025-06-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_05",
+      "period": "May",
+      "salesAmount": 18000,
+      "revenueAmount": 32000,
+      "date": "2025-05-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_04",
+      "period": "Apr",
+      "salesAmount": 15000,
+      "revenueAmount": 28000,
+      "date": "2025-04-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_03",
+      "period": "Mar",
+      "salesAmount": 12000,
+      "revenueAmount": 25000,
+      "date": "2025-03-01T00:00:00Z",
+      "periodType": "monthly"
+    },
+    {
+      "id": "SALES_2025_02",
+      "period": "Feb",
+      "salesAmount": 10000,
+      "revenueAmount": 22000,
+      "date": "2025-02-01T00:00:00Z",
+      "periodType": "monthly"
+    }
+  ],
+  "dailySalesData": [
+    {
+      "id": "DAILY_2026_01_22",
+      "period": "Jan 22",
+      "salesAmount": 2500,
+      "revenueAmount": 4200,
+      "date": "2026-01-22T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_21",
+      "period": "Jan 21",
+      "salesAmount": 2800,
+      "revenueAmount": 4600,
+      "date": "2026-01-21T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_20",
+      "period": "Jan 20",
+      "salesAmount": 3200,
+      "revenueAmount": 5100,
+      "date": "2026-01-20T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_19",
+      "period": "Jan 19",
+      "salesAmount": 2900,
+      "revenueAmount": 4800,
+      "date": "2026-01-19T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_18",
+      "period": "Jan 18",
+      "salesAmount": 3100,
+      "revenueAmount": 4950,
+      "date": "2026-01-18T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_17",
+      "period": "Jan 17",
+      "salesAmount": 2700,
+      "revenueAmount": 4300,
+      "date": "2026-01-17T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_16",
+      "period": "Jan 16",
+      "salesAmount": 2600,
+      "revenueAmount": 4100,
+      "date": "2026-01-16T00:00:00Z",
+      "periodType": "daily"
+    },
+    {
+      "id": "DAILY_2026_01_15",
+      "period": "Jan 15",
+      "salesAmount": 3000,
+      "revenueAmount": 4700,
+      "date": "2026-01-15T00:00:00Z",
+      "periodType": "daily"
+    }
+  ]
+}

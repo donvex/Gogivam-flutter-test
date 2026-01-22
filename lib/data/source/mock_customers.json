@@ -1,0 +1,124 @@
+{
+  "customers": [
+    {
+      "id": "CUST_001",
+      "name": "John Smith",
+      "email": "john.smith@example.com",
+      "phone": "+1-555-0123",
+      "address": "123 Main St, New York, NY 10001",
+      "totalSpent": 15750,
+      "orderCount": 8,
+      "registrationDate": "2025-03-15T10:30:00Z",
+      "lastOrderDate": "2026-01-20T14:20:00Z",
+      "loyaltyLevel": "Gold"
+    },
+    {
+      "id": "CUST_002",
+      "name": "Sarah Johnson",
+      "email": "sarah.johnson@email.com",
+      "phone": "+1-555-0234",
+      "address": "456 Oak Ave, Los Angeles, CA 90210",
+      "totalSpent": 8900,
+      "orderCount": 5,
+      "registrationDate": "2025-06-22T09:15:00Z",
+      "lastOrderDate": "2026-01-18T11:45:00Z",
+      "loyaltyLevel": "Silver"
+    },
+    {
+      "id": "CUST_003",
+      "name": "Michael Brown",
+      "email": "m.brown@company.com",
+      "phone": "+1-555-0345",
+      "address": "789 Pine St, Chicago, IL 60601",
+      "totalSpent": 23400,
+      "orderCount": 12,
+      "registrationDate": "2024-11-08T16:45:00Z",
+      "lastOrderDate": "2026-01-22T09:30:00Z",
+      "loyaltyLevel": "Platinum"
+    },
+    {
+      "id": "CUST_004",
+      "name": "Emma Wilson",
+      "email": "emma.wilson@gmail.com",
+      "phone": "+1-555-0456",
+      "address": "321 Elm Dr, Miami, FL 33101",
+      "totalSpent": 4200,
+      "orderCount": 3,
+      "registrationDate": "2025-09-12T13:20:00Z",
+      "lastOrderDate": "2026-01-15T16:10:00Z",
+      "loyaltyLevel": "Bronze"
+    },
+    {
+      "id": "CUST_005",
+      "name": "David Lee",
+      "email": "david.lee@tech.io",
+      "phone": "+1-555-0567",
+      "address": "654 Maple Ln, Seattle, WA 98101",
+      "totalSpent": 12300,
+      "orderCount": 7,
+      "registrationDate": "2025-01-30T08:00:00Z",
+      "lastOrderDate": "2026-01-19T13:25:00Z",
+      "loyaltyLevel": "Gold"
+    },
+    {
+      "id": "CUST_006",
+      "name": "Lisa Garcia",
+      "email": "lisa.garcia@business.net",
+      "phone": "+1-555-0678",
+      "address": "987 Cedar St, Austin, TX 78701",
+      "totalSpent": 6750,
+      "orderCount": 4,
+      "registrationDate": "2025-04-18T11:30:00Z",
+      "lastOrderDate": "2026-01-17T10:15:00Z",
+      "loyaltyLevel": "Silver"
+    },
+    {
+      "id": "CUST_007",
+      "name": "Robert Taylor",
+      "email": "robert.taylor@corp.com",
+      "phone": "+1-555-0789",
+      "address": "147 Birch Ave, Denver, CO 80201",
+      "totalSpent": 19800,
+      "orderCount": 10,
+      "registrationDate": "2024-12-03T14:45:00Z",
+      "lastOrderDate": "2026-01-21T15:40:00Z",
+      "loyaltyLevel": "Platinum"
+    },
+    {
+      "id": "CUST_008",
+      "name": "Jennifer White",
+      "email": "jennifer.white@startup.co",
+      "phone": "+1-555-0890",
+      "address": "258 Walnut St, Boston, MA 02101",
+      "totalSpent": 3100,
+      "orderCount": 2,
+      "registrationDate": "2025-10-25T12:00:00Z",
+      "lastOrderDate": "2026-01-16T14:30:00Z",
+      "loyaltyLevel": "Bronze"
+    },
+    {
+      "id": "CUST_009",
+      "name": "James Anderson",
+      "email": "james.anderson@enterprise.org",
+      "phone": "+1-555-0901",
+      "address": "369 Spruce Rd, Portland, OR 97201",
+      "totalSpent": 14500,
+      "orderCount": 9,
+      "registrationDate": "2025-02-14T09:45:00Z",
+      "lastOrderDate": "2026-01-20T12:20:00Z",
+      "loyaltyLevel": "Gold"
+    },
+    {
+      "id": "CUST_010",
+      "name": "Amanda Martinez",
+      "email": "amanda.martinez@solutions.net",
+      "phone": "+1-555-1012",
+      "address": "741 Fir St, Phoenix, AZ 85001",
+      "totalSpent": 7890,
+      "orderCount": 6,
+      "registrationDate": "2025-07-07T15:30:00Z",
+      "lastOrderDate": "2026-01-18T17:45:00Z",
+      "loyaltyLevel": "Silver"
+    }
+  ]
+}

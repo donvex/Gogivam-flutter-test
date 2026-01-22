@@ -6,7 +6,7 @@ part of 'chart_filter_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$chartFilterHash() => r'209d30ae5af4e39c91bb2c3095496df3605a73d6';
+String _$chartFilterHash() => r'd8c7ca0523e7415ddb8414407d6c5b4d08827086';
 
 /// See also [ChartFilter].
 @ProviderFor(ChartFilter)

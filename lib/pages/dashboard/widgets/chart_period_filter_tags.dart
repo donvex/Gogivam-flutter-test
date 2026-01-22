@@ -40,13 +40,13 @@ class ChartPeriodFilterTags extends ConsumerWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected 
-                        ? const Color(0xFF10B981) 
+                    color: isSelected
+                        ? const Color(0xFF10B981)
                         : const Color(0xFFF3F4F6),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: isSelected 
-                          ? const Color(0xFF10B981) 
+                      color: isSelected
+                          ? const Color(0xFF10B981)
                           : const Color(0xFFE5E7EB),
                       width: 1,
                     ),
@@ -64,10 +64,10 @@ class ChartPeriodFilterTags extends ConsumerWidget {
                     period.displayName,
                     style: TextStyle(
                       fontSize: 14,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                      color: isSelected 
-                          ? Colors.white 
-                          : const Color(0xFF6B7280),
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.w500,
+                      color:
+                          isSelected ? Colors.white : const Color(0xFF6B7280),
                     ),
                   ),
                 ),

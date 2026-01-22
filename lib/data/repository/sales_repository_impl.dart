@@ -133,6 +133,22 @@ class SalesRepositoryImpl implements SalesRepository {
   }
 
   @override
+  Future<List<SalesData>> getSalesDataToday() async {
+    final allSalesData = await _loadSalesData();
+    final today = DateTime.now();
+    final startOfDay = DateTime(today.year, today.month, today.day);
+    final endOfDay = startOfDay.add(const Duration(days: 1));
+
+    return allSalesData
+        .where((model) {
+          final dataDate = DateTime.parse(model.date);
+          return dataDate.isAfter(startOfDay) && dataDate.isBefore(endOfDay);
+        })
+        .map((model) => model.toDomain())
+        .toList();
+  }
+
+  @override
   Future<List<SalesData>> getSalesDataLast7Days() async {
     final allSalesData = await _loadSalesData();
     final cutoffDate = DateTime.now().subtract(const Duration(days: 7));

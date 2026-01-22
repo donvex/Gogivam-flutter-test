@@ -85,7 +85,10 @@ class RiverpodDashboardPage extends ConsumerWidget {
                 }
               },
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 16),
+            // Period Filter Tags
+            const ChartPeriodFilterTags(),
+
             // Charts Section with Riverpod
             LayoutBuilder(
               builder: (context, constraints) {
@@ -119,9 +122,7 @@ class RiverpodDashboardPage extends ConsumerWidget {
                 }
               },
             ),
-            const SizedBox(height: 16),
-            // Period Filter Tags
-            const ChartPeriodFilterTags(),
+
             const SizedBox(height: 32),
             // Order Table Section with Riverpod
             const RiverpodOrderTable(),

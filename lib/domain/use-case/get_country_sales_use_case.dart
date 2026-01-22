@@ -16,6 +16,10 @@ class GetCountrySalesUseCase {
       List<CountrySales> countrySales;
 
       switch (period) {
+        case ChartPeriodFilter.today:
+          countrySales =
+              await _countrySalesRepository.getCountrySalesToday(limit: limit);
+          break;
         case ChartPeriodFilter.last7Days:
           countrySales = await _countrySalesRepository.getCountrySalesLast7Days(
               limit: limit);
@@ -28,9 +32,6 @@ class GetCountrySalesUseCase {
           countrySales = await _countrySalesRepository
               .getCountrySalesLast30Days(limit: limit);
           break;
-        case ChartPeriodFilter.custom:
-          throw CountrySalesException(
-              'Custom period requires date range parameters');
       }
 
       return _createCountrySalesChartData(countrySales, period);
@@ -57,8 +58,7 @@ class GetCountrySalesUseCase {
           ? countrySales.take(limit).toList()
           : countrySales;
 
-      return _createCountrySalesChartData(
-          limitedData, ChartPeriodFilter.custom);
+      return _createCountrySalesChartData(limitedData, ChartPeriodFilter.today);
     } catch (e) {
       throw CountrySalesException(
           'Failed to load country sales for range: ${e.toString()}');

@@ -208,14 +208,14 @@ final dashboardMetricsProvider = AutoDisposeAsyncNotifierProvider<
 );
 
 typedef _$DashboardMetrics = AutoDisposeAsyncNotifier<List<domain.Metric>>;
-String _$salesChartDataHash() => r'cc5815c2d2e08bb5fc7a882bf007800432b77688';
+String _$salesChartDataHash() => r'f70302a39532fc4c71ce1193417d16bf2447a5cd';
 
 abstract class _$SalesChartData
     extends BuildlessAutoDisposeAsyncNotifier<sales_uc.SalesChartData> {
   late final ChartPeriodFilter period;
 
   FutureOr<sales_uc.SalesChartData> build({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
   });
 }
 
@@ -230,7 +230,7 @@ class SalesChartDataFamily extends Family<AsyncValue<sales_uc.SalesChartData>> {
 
   /// See also [SalesChartData].
   SalesChartDataProvider call({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
   }) {
     return SalesChartDataProvider(
       period: period,
@@ -266,7 +266,7 @@ class SalesChartDataProvider extends AutoDisposeAsyncNotifierProviderImpl<
     SalesChartData, sales_uc.SalesChartData> {
   /// See also [SalesChartData].
   SalesChartDataProvider({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
   }) : this._internal(
           () => SalesChartData()..period = period,
           from: salesChartDataProvider,
@@ -356,7 +356,7 @@ class _SalesChartDataProviderElement
 }
 
 String _$countrySalesChartDataHash() =>
-    r'04e3f95b5dcd24c6d9d700eefa7882bdde7a92e5';
+    r'2413b8aca677df3a92a2c37eab63a13e54e8cf8f';
 
 abstract class _$CountrySalesChartData
     extends BuildlessAutoDisposeAsyncNotifier<
@@ -365,7 +365,7 @@ abstract class _$CountrySalesChartData
   late final int? limit;
 
   FutureOr<country_uc.CountrySalesChartData> build({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
     int? limit = 10,
   });
 }
@@ -382,7 +382,7 @@ class CountrySalesChartDataFamily
 
   /// See also [CountrySalesChartData].
   CountrySalesChartDataProvider call({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
     int? limit = 10,
   }) {
     return CountrySalesChartDataProvider(
@@ -422,7 +422,7 @@ class CountrySalesChartDataProvider
         country_uc.CountrySalesChartData> {
   /// See also [CountrySalesChartData].
   CountrySalesChartDataProvider({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
     int? limit = 10,
   }) : this._internal(
           () => CountrySalesChartData()

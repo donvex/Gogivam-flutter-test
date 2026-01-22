@@ -15,6 +15,9 @@ class GetSalesDataUseCase {
       List<SalesData> salesData;
 
       switch (period) {
+        case ChartPeriodFilter.today:
+          salesData = await _salesRepository.getSalesDataToday();
+          break;
         case ChartPeriodFilter.last7Days:
           salesData = await _salesRepository.getSalesDataLast7Days();
           break;
@@ -24,9 +27,6 @@ class GetSalesDataUseCase {
         case ChartPeriodFilter.last30Days:
           salesData = await _salesRepository.getSalesDataLast30Days();
           break;
-        case ChartPeriodFilter.custom:
-          throw SalesDataException(
-              'Custom period requires date range parameters');
       }
 
       return _createSalesChartData(salesData, period);
@@ -49,7 +49,7 @@ class GetSalesDataUseCase {
         periodType: periodType,
       );
 
-      return _createSalesChartData(salesData, ChartPeriodFilter.custom);
+      return _createSalesChartData(salesData, ChartPeriodFilter.today);
     } catch (e) {
       throw SalesDataException(
           'Failed to load sales data for range: ${e.toString()}');

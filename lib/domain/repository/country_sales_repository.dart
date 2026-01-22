@@ -46,6 +46,9 @@ abstract class CountrySalesRepository {
   });
 
   // Chart-specific filtering functions
+  /// Fetches country sales data for today (for bar chart)
+  Future<List<CountrySales>> getCountrySalesToday({int? limit});
+
   /// Fetches country sales data for last 7 days (for bar chart)
   Future<List<CountrySales>> getCountrySalesLast7Days({int? limit});
 

@@ -8,7 +8,7 @@ part 'chart_filter_provider.g.dart';
 class ChartFilter extends _$ChartFilter {
   @override
   ChartPeriodFilter build() {
-    return ChartPeriodFilter.last30Days;
+    return ChartPeriodFilter.today;
   }
 
   void setPeriod(ChartPeriodFilter period) {

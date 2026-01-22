@@ -98,7 +98,7 @@ class DashboardMetrics extends _$DashboardMetrics {
 class SalesChartData extends _$SalesChartData {
   @override
   FutureOr<sales_uc.SalesChartData> build({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
   }) async {
     final useCase = ref.read(getSalesDataUseCaseProvider);
     return await useCase.getSalesChartData(period: period);
@@ -121,7 +121,7 @@ class SalesChartData extends _$SalesChartData {
 class CountrySalesChartData extends _$CountrySalesChartData {
   @override
   FutureOr<country_uc.CountrySalesChartData> build({
-    ChartPeriodFilter period = ChartPeriodFilter.last30Days,
+    ChartPeriodFilter period = ChartPeriodFilter.today,
     int? limit = 10,
   }) async {
     final useCase = ref.read(getCountrySalesUseCaseProvider);

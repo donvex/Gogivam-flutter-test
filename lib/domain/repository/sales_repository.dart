@@ -40,6 +40,9 @@ abstract class SalesRepository {
   });
 
   // Chart-specific filtering functions
+  /// Fetches sales data for today (for line chart)
+  Future<List<SalesData>> getSalesDataToday();
+
   /// Fetches sales data for last 7 days (for line chart)
   Future<List<SalesData>> getSalesDataLast7Days();
 

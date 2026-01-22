@@ -166,6 +166,23 @@ class CountrySalesRepositoryImpl implements CountrySalesRepository {
   }
 
   @override
+  Future<List<CountrySales>> getCountrySalesToday({int? limit}) async {
+    final today = DateTime.now();
+    final startOfDay = DateTime(today.year, today.month, today.day);
+    final endOfDay = startOfDay.add(const Duration(days: 1));
+
+    final countrySales = await getAllCountrySales(
+      startDate: startOfDay,
+      endDate: endOfDay,
+    );
+
+    if (limit != null) {
+      return countrySales.take(limit).toList();
+    }
+    return countrySales;
+  }
+
+  @override
   Future<List<CountrySales>> getCountrySalesLast7Days({int? limit}) async {
     final cutoffDate = DateTime.now().subtract(const Duration(days: 7));
     final countrySales = await getAllCountrySales(

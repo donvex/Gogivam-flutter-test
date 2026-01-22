@@ -1,3 +1,8 @@
+import 'order.dart';
+import 'metric.dart';
+import 'sales_data.dart';
+import 'country_sales.dart';
+
 class DashboardData {
   final List<Order> recentOrders;
   final List<Metric> metrics;
@@ -31,11 +36,11 @@ class DashboardData {
 
   // Computed properties
   double get totalRevenue {
-    return salesHistory.fold(0, (sum, data) => sum + data.revenueAmount);
+    return salesHistory.fold(0.0, (sum, data) => sum + data.revenueAmount);
   }
 
   double get totalSales {
-    return salesHistory.fold(0, (sum, data) => sum + data.salesAmount);
+    return salesHistory.fold(0.0, (sum, data) => sum + data.salesAmount);
   }
 
   int get totalCustomers {

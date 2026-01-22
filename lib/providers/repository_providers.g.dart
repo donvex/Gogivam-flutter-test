@@ -6,7 +6,7 @@ part of 'repository_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$orderRepositoryHash() => r'a28c09b5b3fb990f7d2e88c6de7e71eac2310e49';
+String _$orderRepositoryHash() => r'1a85b28c3469f8935b28842d2e1ab6fbbf255f2a';
 
 /// See also [orderRepository].
 @ProviderFor(orderRepository)
@@ -23,7 +23,7 @@ final orderRepositoryProvider = Provider<OrderRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef OrderRepositoryRef = ProviderRef<OrderRepository>;
-String _$metricRepositoryHash() => r'6a4c3763268ebdd5ee09e10c036a93e7942dd4ba';
+String _$metricRepositoryHash() => r'948e50464f8e634a15cc5a5e5d1fc7ac3792851d';
 
 /// See also [metricRepository].
 @ProviderFor(metricRepository)
@@ -40,7 +40,7 @@ final metricRepositoryProvider = Provider<MetricRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef MetricRepositoryRef = ProviderRef<MetricRepository>;
-String _$salesRepositoryHash() => r'3bf4d266729917e8d03b8d656c5b65205eb1f2c3';
+String _$salesRepositoryHash() => r'0c479e4e8046465da3b1ab5cf7a45c4b70d9d2be';
 
 /// See also [salesRepository].
 @ProviderFor(salesRepository)
@@ -58,7 +58,7 @@ final salesRepositoryProvider = Provider<SalesRepository>.internal(
 // ignore: unused_element
 typedef SalesRepositoryRef = ProviderRef<SalesRepository>;
 String _$countrySalesRepositoryHash() =>
-    r'b0f266d73d7f7e5a558de95004fa8204c35e6703';
+    r'838242cf8217b4410fd0d89d55e744adbea05ad2';
 
 /// See also [countrySalesRepository].
 @ProviderFor(countrySalesRepository)
@@ -77,7 +77,7 @@ final countrySalesRepositoryProvider =
 // ignore: unused_element
 typedef CountrySalesRepositoryRef = ProviderRef<CountrySalesRepository>;
 String _$customerRepositoryHash() =>
-    r'b2d795b3087814863604a72ac9baca88a387ae6b';
+    r'fb53b3287fec4b4e66d2515344504b7bef7abb98';
 
 /// See also [customerRepository].
 @ProviderFor(customerRepository)
@@ -94,7 +94,7 @@ final customerRepositoryProvider = Provider<CustomerRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef CustomerRepositoryRef = ProviderRef<CustomerRepository>;
-String _$productRepositoryHash() => r'3dd5408019969d55fa843601aeb19a714adb24ec';
+String _$productRepositoryHash() => r'dd20283e719031a97967ca235f7b3279f6448cbf';
 
 /// See also [productRepository].
 @ProviderFor(productRepository)
@@ -112,7 +112,7 @@ final productRepositoryProvider = Provider<ProductRepository>.internal(
 // ignore: unused_element
 typedef ProductRepositoryRef = ProviderRef<ProductRepository>;
 String _$dashboardRepositoryHash() =>
-    r'8784b2d81a6fb59bd3372d75e12a3ca0bf4a8b18';
+    r'bace7ac23dd8548bbd495adbe1c9fa8d4b7e0462';
 
 /// See also [dashboardRepository].
 @ProviderFor(dashboardRepository)

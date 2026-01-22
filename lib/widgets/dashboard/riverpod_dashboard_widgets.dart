@@ -114,7 +114,8 @@ class SalesChartWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final chartDataAsync = ref.watch(salesChartDataProvider());
+    final chartDataAsync = ref.watch(
+        salesChartDataProviderProvider(period: ChartPeriodFilter.last30Days));
 
     return Card(
       child: Padding(
@@ -151,7 +152,9 @@ class SalesChartWidget extends ConsumerWidget {
       value: ChartPeriodFilter.last30Days,
       onChanged: (period) {
         if (period != null) {
-          ref.read(salesChartDataProvider().notifier).updatePeriod(period);
+          ref
+              .read(salesChartDataProviderProvider(period: period).notifier)
+              .updatePeriod(period);
         }
       },
       items: ChartPeriodFilter.values.map((period) {

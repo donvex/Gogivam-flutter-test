@@ -32,12 +32,13 @@ class OrderModel {
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     return OrderModel(
       id: json['id'] as String,
-      customerId: json['customer']['id'] as String,
-      customerName: json['customer']['name'] as String,
-      customerEmail: json['customer']['email'] as String,
-      productId: json['product']['id'] as String,
-      productName: json['product']['name'] as String,
-      productPrice: (json['product']['price'] as num).toDouble(),
+      customerId: json['userId'] as String,
+      customerName: json['customer'] as String,
+      customerEmail:
+          '${json['customer'].toString().replaceAll(' ', '').toLowerCase()}@example.com',
+      productId: json['id'] as String, // Use order ID as product ID for now
+      productName: json['product'] as String,
+      productPrice: (json['amount'] as num).toDouble(),
       userId: json['userId'] as String,
       orderedPlace: json['orderedPlace'] as String,
       amount: (json['amount'] as num).toDouble(),
@@ -70,8 +71,8 @@ class OrderModel {
   Order toDomain() {
     return Order(
       id: id,
-      customer: customerId, // Customer is a String in domain entity
-      product: productId, // Product is a String in domain entity
+      customer: customerName, // Use customer name from JSON
+      product: productName, // Use product name from JSON
       userId: userId,
       orderedPlace: orderedPlace,
       amount: amount,

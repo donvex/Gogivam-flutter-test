@@ -1,0 +1,104 @@
+{
+  "orders": [
+    {
+      "id": "ORD001",
+      "customer": "John Smith",
+      "product": "iPhone 15 Pro",
+      "userId": "USR001",
+      "orderedPlace": "New York",
+      "amount": 1199.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-20T10:30:00Z"
+    },
+    {
+      "id": "ORD002",
+      "customer": "Sarah Johnson",
+      "product": "MacBook Air M3",
+      "userId": "USR002",
+      "orderedPlace": "Los Angeles",
+      "amount": 1299.99,
+      "paymentStatus": "failed",
+      "orderDate": "2026-01-19T15:45:00Z"
+    },
+    {
+      "id": "ORD003",
+      "customer": "Mike Wilson",
+      "product": "iPad Pro",
+      "userId": "USR003",
+      "orderedPlace": "Chicago",
+      "amount": 899.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-19T09:15:00Z"
+    },
+    {
+      "id": "ORD004",
+      "customer": "Emily Davis",
+      "product": "AirPods Pro",
+      "userId": "USR004",
+      "orderedPlace": "Miami",
+      "amount": 249.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-18T14:20:00Z"
+    },
+    {
+      "id": "ORD005",
+      "customer": "David Brown",
+      "product": "Apple Watch",
+      "userId": "USR005",
+      "orderedPlace": "Seattle",
+      "amount": 399.99,
+      "paymentStatus": "failed",
+      "orderDate": "2026-01-18T11:30:00Z"
+    },
+    {
+      "id": "ORD006",
+      "customer": "Lisa Anderson",
+      "product": "Mac Studio",
+      "userId": "USR006",
+      "orderedPlace": "Boston",
+      "amount": 1999.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-17T16:45:00Z"
+    },
+    {
+      "id": "ORD007",
+      "customer": "Robert Garcia",
+      "product": "iPhone 15",
+      "userId": "USR007",
+      "orderedPlace": "Dallas",
+      "amount": 799.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-17T08:20:00Z"
+    },
+    {
+      "id": "ORD008",
+      "customer": "Jennifer Martinez",
+      "product": "iPad Air",
+      "userId": "USR008",
+      "orderedPlace": "Phoenix",
+      "amount": 599.99,
+      "paymentStatus": "pending",
+      "orderDate": "2026-01-16T13:10:00Z"
+    },
+    {
+      "id": "ORD009",
+      "customer": "Christopher Lee",
+      "product": "MacBook Pro",
+      "userId": "USR009",
+      "orderedPlace": "San Francisco",
+      "amount": 2499.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-16T10:00:00Z"
+    },
+    {
+      "id": "ORD010",
+      "customer": "Amanda Taylor",
+      "product": "Apple TV",
+      "userId": "USR010",
+      "orderedPlace": "Portland",
+      "amount": 149.99,
+      "paymentStatus": "paid",
+      "orderDate": "2026-01-15T12:30:00Z"
+    }
+  ]
+}

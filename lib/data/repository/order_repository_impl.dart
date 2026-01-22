@@ -12,7 +12,7 @@ class OrderRepositoryImpl implements OrderRepository {
 
     try {
       final String jsonString =
-          await rootBundle.loadString('lib/data/source/mock_orders.json');
+          await rootBundle.loadString('assets/mock_orders.json');
       final Map<String, dynamic> jsonData = json.decode(jsonString);
       final List<dynamic> ordersJson = jsonData['orders'] as List<dynamic>;
 

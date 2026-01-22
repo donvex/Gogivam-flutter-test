@@ -15,7 +15,7 @@ class SalesRepositoryImpl implements SalesRepository {
 
     try {
       final String jsonString =
-          await rootBundle.loadString('lib/data/source/mock_sales_data.json');
+          await rootBundle.loadString('assets/mock_sales_data.json');
       final Map<String, dynamic> jsonData = json.decode(jsonString);
 
       final List<dynamic> monthlySalesJson =

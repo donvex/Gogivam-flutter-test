@@ -95,7 +95,7 @@ class DashboardMetrics extends _$DashboardMetrics {
 }
 
 @riverpod
-class SalesChartDataProvider extends _$SalesChartDataProvider {
+class SalesChartData extends _$SalesChartData {
   @override
   FutureOr<sales_uc.SalesChartData> build({
     ChartPeriodFilter period = ChartPeriodFilter.last30Days,
@@ -118,7 +118,7 @@ class SalesChartDataProvider extends _$SalesChartDataProvider {
 }
 
 @riverpod
-class CountrySalesChartDataProvider extends _$CountrySalesChartDataProvider {
+class CountrySalesChartData extends _$CountrySalesChartData {
   @override
   FutureOr<country_uc.CountrySalesChartData> build({
     ChartPeriodFilter period = ChartPeriodFilter.last30Days,

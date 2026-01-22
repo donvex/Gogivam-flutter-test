@@ -11,8 +11,8 @@ class CountrySalesRepositoryImpl implements CountrySalesRepository {
     if (_cachedCountrySales != null) return _cachedCountrySales!;
 
     try {
-      final String jsonString = await rootBundle
-          .loadString('lib/data/source/mock_country_sales.json');
+      final String jsonString =
+          await rootBundle.loadString('assets/mock_country_sales.json');
       final Map<String, dynamic> jsonData = json.decode(jsonString);
       final List<dynamic> countrySalesJson =
           jsonData['countries'] as List<dynamic>;

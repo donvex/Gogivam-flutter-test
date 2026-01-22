@@ -208,10 +208,9 @@ final dashboardMetricsProvider = AutoDisposeAsyncNotifierProvider<
 );
 
 typedef _$DashboardMetrics = AutoDisposeAsyncNotifier<List<domain.Metric>>;
-String _$salesChartDataProviderHash() =>
-    r'8d4b6ad79aeaddf709550bcc987a2661db60a9c0';
+String _$salesChartDataHash() => r'cc5815c2d2e08bb5fc7a882bf007800432b77688';
 
-abstract class _$SalesChartDataProvider
+abstract class _$SalesChartData
     extends BuildlessAutoDisposeAsyncNotifier<sales_uc.SalesChartData> {
   late final ChartPeriodFilter period;
 
@@ -220,28 +219,27 @@ abstract class _$SalesChartDataProvider
   });
 }
 
-/// See also [SalesChartDataProvider].
-@ProviderFor(SalesChartDataProvider)
-const salesChartDataProviderProvider = SalesChartDataProviderFamily();
+/// See also [SalesChartData].
+@ProviderFor(SalesChartData)
+const salesChartDataProvider = SalesChartDataFamily();
 
-/// See also [SalesChartDataProvider].
-class SalesChartDataProviderFamily
-    extends Family<AsyncValue<sales_uc.SalesChartData>> {
-  /// See also [SalesChartDataProvider].
-  const SalesChartDataProviderFamily();
+/// See also [SalesChartData].
+class SalesChartDataFamily extends Family<AsyncValue<sales_uc.SalesChartData>> {
+  /// See also [SalesChartData].
+  const SalesChartDataFamily();
 
-  /// See also [SalesChartDataProvider].
-  SalesChartDataProviderProvider call({
+  /// See also [SalesChartData].
+  SalesChartDataProvider call({
     ChartPeriodFilter period = ChartPeriodFilter.last30Days,
   }) {
-    return SalesChartDataProviderProvider(
+    return SalesChartDataProvider(
       period: period,
     );
   }
 
   @override
-  SalesChartDataProviderProvider getProviderOverride(
-    covariant SalesChartDataProviderProvider provider,
+  SalesChartDataProvider getProviderOverride(
+    covariant SalesChartDataProvider provider,
   ) {
     return call(
       period: provider.period,
@@ -260,31 +258,30 @@ class SalesChartDataProviderFamily
       _allTransitiveDependencies;
 
   @override
-  String? get name => r'salesChartDataProviderProvider';
+  String? get name => r'salesChartDataProvider';
 }
 
-/// See also [SalesChartDataProvider].
-class SalesChartDataProviderProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<SalesChartDataProvider,
-        sales_uc.SalesChartData> {
-  /// See also [SalesChartDataProvider].
-  SalesChartDataProviderProvider({
+/// See also [SalesChartData].
+class SalesChartDataProvider extends AutoDisposeAsyncNotifierProviderImpl<
+    SalesChartData, sales_uc.SalesChartData> {
+  /// See also [SalesChartData].
+  SalesChartDataProvider({
     ChartPeriodFilter period = ChartPeriodFilter.last30Days,
   }) : this._internal(
-          () => SalesChartDataProvider()..period = period,
-          from: salesChartDataProviderProvider,
-          name: r'salesChartDataProviderProvider',
+          () => SalesChartData()..period = period,
+          from: salesChartDataProvider,
+          name: r'salesChartDataProvider',
           debugGetCreateSourceHash:
               const bool.fromEnvironment('dart.vm.product')
                   ? null
-                  : _$salesChartDataProviderHash,
-          dependencies: SalesChartDataProviderFamily._dependencies,
+                  : _$salesChartDataHash,
+          dependencies: SalesChartDataFamily._dependencies,
           allTransitiveDependencies:
-              SalesChartDataProviderFamily._allTransitiveDependencies,
+              SalesChartDataFamily._allTransitiveDependencies,
           period: period,
         );
 
-  SalesChartDataProviderProvider._internal(
+  SalesChartDataProvider._internal(
     super._createNotifier, {
     required super.name,
     required super.dependencies,
@@ -298,7 +295,7 @@ class SalesChartDataProviderProvider
 
   @override
   FutureOr<sales_uc.SalesChartData> runNotifierBuild(
-    covariant SalesChartDataProvider notifier,
+    covariant SalesChartData notifier,
   ) {
     return notifier.build(
       period: period,
@@ -306,10 +303,10 @@ class SalesChartDataProviderProvider
   }
 
   @override
-  Override overrideWith(SalesChartDataProvider Function() create) {
+  Override overrideWith(SalesChartData Function() create) {
     return ProviderOverride(
       origin: this,
-      override: SalesChartDataProviderProvider._internal(
+      override: SalesChartDataProvider._internal(
         () => create()..period = period,
         from: from,
         name: null,
@@ -322,14 +319,14 @@ class SalesChartDataProviderProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<SalesChartDataProvider,
+  AutoDisposeAsyncNotifierProviderElement<SalesChartData,
       sales_uc.SalesChartData> createElement() {
-    return _SalesChartDataProviderProviderElement(this);
+    return _SalesChartDataProviderElement(this);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is SalesChartDataProviderProvider && other.period == period;
+    return other is SalesChartDataProvider && other.period == period;
   }
 
   @override
@@ -343,26 +340,25 @@ class SalesChartDataProviderProvider
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-mixin SalesChartDataProviderRef
+mixin SalesChartDataRef
     on AutoDisposeAsyncNotifierProviderRef<sales_uc.SalesChartData> {
   /// The parameter `period` of this provider.
   ChartPeriodFilter get period;
 }
 
-class _SalesChartDataProviderProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<SalesChartDataProvider,
-        sales_uc.SalesChartData> with SalesChartDataProviderRef {
-  _SalesChartDataProviderProviderElement(super.provider);
+class _SalesChartDataProviderElement
+    extends AutoDisposeAsyncNotifierProviderElement<SalesChartData,
+        sales_uc.SalesChartData> with SalesChartDataRef {
+  _SalesChartDataProviderElement(super.provider);
 
   @override
-  ChartPeriodFilter get period =>
-      (origin as SalesChartDataProviderProvider).period;
+  ChartPeriodFilter get period => (origin as SalesChartDataProvider).period;
 }
 
-String _$countrySalesChartDataProviderHash() =>
-    r'692b83d69759e4578a5104d7a366f1cb028694d4';
+String _$countrySalesChartDataHash() =>
+    r'04e3f95b5dcd24c6d9d700eefa7882bdde7a92e5';
 
-abstract class _$CountrySalesChartDataProvider
+abstract class _$CountrySalesChartData
     extends BuildlessAutoDisposeAsyncNotifier<
         country_uc.CountrySalesChartData> {
   late final ChartPeriodFilter period;
@@ -374,31 +370,30 @@ abstract class _$CountrySalesChartDataProvider
   });
 }
 
-/// See also [CountrySalesChartDataProvider].
-@ProviderFor(CountrySalesChartDataProvider)
-const countrySalesChartDataProviderProvider =
-    CountrySalesChartDataProviderFamily();
+/// See also [CountrySalesChartData].
+@ProviderFor(CountrySalesChartData)
+const countrySalesChartDataProvider = CountrySalesChartDataFamily();
 
-/// See also [CountrySalesChartDataProvider].
-class CountrySalesChartDataProviderFamily
+/// See also [CountrySalesChartData].
+class CountrySalesChartDataFamily
     extends Family<AsyncValue<country_uc.CountrySalesChartData>> {
-  /// See also [CountrySalesChartDataProvider].
-  const CountrySalesChartDataProviderFamily();
+  /// See also [CountrySalesChartData].
+  const CountrySalesChartDataFamily();
 
-  /// See also [CountrySalesChartDataProvider].
-  CountrySalesChartDataProviderProvider call({
+  /// See also [CountrySalesChartData].
+  CountrySalesChartDataProvider call({
     ChartPeriodFilter period = ChartPeriodFilter.last30Days,
     int? limit = 10,
   }) {
-    return CountrySalesChartDataProviderProvider(
+    return CountrySalesChartDataProvider(
       period: period,
       limit: limit,
     );
   }
 
   @override
-  CountrySalesChartDataProviderProvider getProviderOverride(
-    covariant CountrySalesChartDataProviderProvider provider,
+  CountrySalesChartDataProvider getProviderOverride(
+    covariant CountrySalesChartDataProvider provider,
   ) {
     return call(
       period: provider.period,
@@ -418,35 +413,35 @@ class CountrySalesChartDataProviderFamily
       _allTransitiveDependencies;
 
   @override
-  String? get name => r'countrySalesChartDataProviderProvider';
+  String? get name => r'countrySalesChartDataProvider';
 }
 
-/// See also [CountrySalesChartDataProvider].
-class CountrySalesChartDataProviderProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<CountrySalesChartDataProvider,
+/// See also [CountrySalesChartData].
+class CountrySalesChartDataProvider
+    extends AutoDisposeAsyncNotifierProviderImpl<CountrySalesChartData,
         country_uc.CountrySalesChartData> {
-  /// See also [CountrySalesChartDataProvider].
-  CountrySalesChartDataProviderProvider({
+  /// See also [CountrySalesChartData].
+  CountrySalesChartDataProvider({
     ChartPeriodFilter period = ChartPeriodFilter.last30Days,
     int? limit = 10,
   }) : this._internal(
-          () => CountrySalesChartDataProvider()
+          () => CountrySalesChartData()
             ..period = period
             ..limit = limit,
-          from: countrySalesChartDataProviderProvider,
-          name: r'countrySalesChartDataProviderProvider',
+          from: countrySalesChartDataProvider,
+          name: r'countrySalesChartDataProvider',
           debugGetCreateSourceHash:
               const bool.fromEnvironment('dart.vm.product')
                   ? null
-                  : _$countrySalesChartDataProviderHash,
-          dependencies: CountrySalesChartDataProviderFamily._dependencies,
+                  : _$countrySalesChartDataHash,
+          dependencies: CountrySalesChartDataFamily._dependencies,
           allTransitiveDependencies:
-              CountrySalesChartDataProviderFamily._allTransitiveDependencies,
+              CountrySalesChartDataFamily._allTransitiveDependencies,
           period: period,
           limit: limit,
         );
 
-  CountrySalesChartDataProviderProvider._internal(
+  CountrySalesChartDataProvider._internal(
     super._createNotifier, {
     required super.name,
     required super.dependencies,
@@ -462,7 +457,7 @@ class CountrySalesChartDataProviderProvider
 
   @override
   FutureOr<country_uc.CountrySalesChartData> runNotifierBuild(
-    covariant CountrySalesChartDataProvider notifier,
+    covariant CountrySalesChartData notifier,
   ) {
     return notifier.build(
       period: period,
@@ -471,10 +466,10 @@ class CountrySalesChartDataProviderProvider
   }
 
   @override
-  Override overrideWith(CountrySalesChartDataProvider Function() create) {
+  Override overrideWith(CountrySalesChartData Function() create) {
     return ProviderOverride(
       origin: this,
-      override: CountrySalesChartDataProviderProvider._internal(
+      override: CountrySalesChartDataProvider._internal(
         () => create()
           ..period = period
           ..limit = limit,
@@ -490,14 +485,14 @@ class CountrySalesChartDataProviderProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<CountrySalesChartDataProvider,
+  AutoDisposeAsyncNotifierProviderElement<CountrySalesChartData,
       country_uc.CountrySalesChartData> createElement() {
-    return _CountrySalesChartDataProviderProviderElement(this);
+    return _CountrySalesChartDataProviderElement(this);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is CountrySalesChartDataProviderProvider &&
+    return other is CountrySalesChartDataProvider &&
         other.period == period &&
         other.limit == limit;
   }
@@ -514,7 +509,7 @@ class CountrySalesChartDataProviderProvider
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-mixin CountrySalesChartDataProviderRef
+mixin CountrySalesChartDataRef
     on AutoDisposeAsyncNotifierProviderRef<country_uc.CountrySalesChartData> {
   /// The parameter `period` of this provider.
   ChartPeriodFilter get period;
@@ -523,17 +518,16 @@ mixin CountrySalesChartDataProviderRef
   int? get limit;
 }
 
-class _CountrySalesChartDataProviderProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<
-        CountrySalesChartDataProvider, country_uc.CountrySalesChartData>
-    with CountrySalesChartDataProviderRef {
-  _CountrySalesChartDataProviderProviderElement(super.provider);
+class _CountrySalesChartDataProviderElement
+    extends AutoDisposeAsyncNotifierProviderElement<CountrySalesChartData,
+        country_uc.CountrySalesChartData> with CountrySalesChartDataRef {
+  _CountrySalesChartDataProviderElement(super.provider);
 
   @override
   ChartPeriodFilter get period =>
-      (origin as CountrySalesChartDataProviderProvider).period;
+      (origin as CountrySalesChartDataProvider).period;
   @override
-  int? get limit => (origin as CountrySalesChartDataProviderProvider).limit;
+  int? get limit => (origin as CountrySalesChartDataProvider).limit;
 }
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

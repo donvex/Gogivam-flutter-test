@@ -84,12 +84,24 @@ class MetricModel {
         return Icons.inventory;
       case 'analytics':
         return Icons.analytics;
+      case 'receipt':
+        return Icons.receipt;
       default:
         return Icons.info;
     }
   }
 
   Color _getColorFromString(String colorName) {
+    // Handle hex colors
+    if (colorName.startsWith('#')) {
+      try {
+        final hexColor = colorName.substring(1);
+        return Color(int.parse('FF$hexColor', radix: 16));
+      } catch (_) {
+        return Colors.blue;
+      }
+    }
+
     // Simple mapping for common colors
     switch (colorName.toLowerCase()) {
       case 'green':
@@ -131,6 +143,7 @@ class MetricModel {
     if (iconData == Icons.attach_money) return 'attach_money';
     if (iconData == Icons.inventory) return 'inventory';
     if (iconData == Icons.analytics) return 'analytics';
+    if (iconData == Icons.receipt) return 'receipt';
     return 'info';
   }
 

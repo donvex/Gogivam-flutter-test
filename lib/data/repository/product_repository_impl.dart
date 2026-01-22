@@ -12,7 +12,7 @@ class ProductRepositoryImpl implements ProductRepository {
 
     try {
       final String jsonString =
-          await rootBundle.loadString('lib/data/source/mock_products.json');
+          await rootBundle.loadString('assets/mock_products.json');
       final Map<String, dynamic> jsonData = json.decode(jsonString);
       final List<dynamic> productsJson = jsonData['products'] as List<dynamic>;
 

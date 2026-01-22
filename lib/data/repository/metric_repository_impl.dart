@@ -12,7 +12,7 @@ class MetricRepositoryImpl implements MetricRepository {
 
     try {
       final String jsonString =
-          await rootBundle.loadString('lib/data/source/mock_metrics.json');
+          await rootBundle.loadString('assets/mock_metrics.json');
       final Map<String, dynamic> jsonData = json.decode(jsonString);
       final List<dynamic> metricsJson = jsonData['metrics'] as List<dynamic>;
 
@@ -35,13 +35,14 @@ class MetricRepositoryImpl implements MetricRepository {
   @override
   Future<Metric?> getMetricByType(MetricType type) async {
     final metrics = await _loadMetrics();
-    final metricModel = metrics
-        .where((model) =>
-            model.type.toLowerCase() ==
-            type.toString().split('.').last.toLowerCase())
-        .firstOrNull;
-
-    return metricModel?.toDomain();
+    try {
+      final metricModel = metrics.firstWhere((model) =>
+          model.type.toLowerCase() ==
+          type.toString().split('.').last.toLowerCase());
+      return metricModel.toDomain();
+    } catch (_) {
+      return null;
+    }
   }
 
   @override

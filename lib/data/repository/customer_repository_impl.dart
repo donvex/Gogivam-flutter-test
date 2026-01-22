@@ -12,7 +12,7 @@ class CustomerRepositoryImpl implements CustomerRepository {
 
     try {
       final String jsonString =
-          await rootBundle.loadString('lib/data/source/mock_customers.json');
+          await rootBundle.loadString('assets/mock_customers.json');
       final Map<String, dynamic> jsonData = json.decode(jsonString);
       final List<dynamic> customersJson =
           jsonData['customers'] as List<dynamic>;

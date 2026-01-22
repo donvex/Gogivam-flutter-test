@@ -2,22 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../../providers/dashboard/dashboard_providers.dart';
+import '../../../providers/dashboard/chart_filter_provider.dart';
 import '../../../domain/shared/shared.dart';
 
-class RiverpodSalesRevenueLineChart extends ConsumerStatefulWidget {
+class RiverpodSalesRevenueLineChart extends ConsumerWidget {
   const RiverpodSalesRevenueLineChart({super.key});
 
   @override
-  ConsumerState<RiverpodSalesRevenueLineChart> createState() =>
-      _RiverpodSalesRevenueLineChartState();
-}
-
-class _RiverpodSalesRevenueLineChartState
-    extends ConsumerState<RiverpodSalesRevenueLineChart> {
-  ChartPeriodFilter selectedPeriod = ChartPeriodFilter.last30Days;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedPeriod = ref.watch(chartFilterProvider);
     final chartDataAsync = ref.watch(salesChartDataProvider(
       period: selectedPeriod,
     ));
@@ -51,7 +44,13 @@ class _RiverpodSalesRevenueLineChartState
                     color: Color(0xFF1F2937),
                   ),
                 ),
-                _buildPeriodDropdown(),
+                IconButton(
+                  onPressed: () => ref.refresh(
+                    salesChartDataProvider(period: selectedPeriod),
+                  ),
+                  icon: const Icon(Icons.refresh),
+                  tooltip: 'Refresh chart',
+                ),
               ],
             ),
             const SizedBox(height: 24),
@@ -83,36 +82,6 @@ class _RiverpodSalesRevenueLineChartState
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPeriodDropdown() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<ChartPeriodFilter>(
-          value: selectedPeriod,
-          onChanged: (period) {
-            if (period != null) {
-              setState(() {
-                selectedPeriod = period;
-              });
-            }
-          },
-          items: ChartPeriodFilter.values
-              .where((period) => period != ChartPeriodFilter.custom)
-              .map((period) {
-            return DropdownMenuItem(
-              value: period,
-              child: Text(period.displayName),
-            );
-          }).toList(),
         ),
       ),
     );

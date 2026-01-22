@@ -4,6 +4,7 @@ import '../layout/layout.dart';
 import 'widgets/riverpod_metric_layout.dart';
 import 'widgets/riverpod_line_chart.dart';
 import 'widgets/riverpod_bar_chart.dart';
+import 'widgets/chart_period_filter_tags.dart';
 import 'component/riverpod_order_table.dart';
 
 class RiverpodDashboardPage extends ConsumerWidget {
@@ -18,7 +19,7 @@ class RiverpodDashboardPage extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Dashboard (Riverpod)',
+              'Dashboard',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
@@ -118,6 +119,9 @@ class RiverpodDashboardPage extends ConsumerWidget {
                 }
               },
             ),
+            const SizedBox(height: 16),
+            // Period Filter Tags
+            const ChartPeriodFilterTags(),
             const SizedBox(height: 32),
             // Order Table Section with Riverpod
             const RiverpodOrderTable(),

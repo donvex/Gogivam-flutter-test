@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'pages/dashboard/dasboard-page.dart';
 import 'pages/dashboard/riverpod_dashboard_page.dart';
 
 void main() {
@@ -26,11 +25,6 @@ class MyApp extends StatelessWidget {
       ),
       // Use the Riverpod-powered dashboard page
       home: const RiverpodDashboardPage(),
-      // Original dashboard page still available
-      routes: {
-        '/original': (context) => const DashboardPage(),
-        '/riverpod': (context) => const RiverpodDashboardPage(),
-      },
     );
   }
 }

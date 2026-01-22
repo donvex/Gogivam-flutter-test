@@ -54,13 +54,14 @@ class DashboardData {
 
   CountrySales? get topPerformingCountry {
     if (countrySales.isEmpty) return null;
-    return countrySales.reduce(
-        (current, next) => current.salesAmount > next.salesAmount ? current : next);
+    return countrySales.reduce((current, next) =>
+        current.salesAmount > next.salesAmount ? current : next);
   }
 
   double get averageOrderValue {
     if (recentOrders.isEmpty) return 0;
-    final totalAmount = recentOrders.fold(0.0, (sum, order) => sum + order.amount);
+    final totalAmount =
+        recentOrders.fold(0.0, (sum, order) => sum + order.amount);
     return totalAmount / recentOrders.length;
   }
 

@@ -63,7 +63,8 @@ class Customer {
   }
 
   bool get isActive {
-    final daysSinceLastActivity = DateTime.now().difference(lastActivity).inDays;
+    final daysSinceLastActivity =
+        DateTime.now().difference(lastActivity).inDays;
     return daysSinceLastActivity <= 30;
   }
 

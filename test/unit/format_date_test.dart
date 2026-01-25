@@ -10,9 +10,12 @@ void main() {
       });
 
       test('formats date correctly for different months', () {
-        expect(DateFormatter.formatShort(DateTime(2024, 2, 5)), equals('Feb 5'));
-        expect(DateFormatter.formatShort(DateTime(2024, 3, 10)), equals('Mar 10'));
-        expect(DateFormatter.formatShort(DateTime(2024, 12, 25)), equals('Dec 25'));
+        expect(
+            DateFormatter.formatShort(DateTime(2024, 2, 5)), equals('Feb 5'));
+        expect(
+            DateFormatter.formatShort(DateTime(2024, 3, 10)), equals('Mar 10'));
+        expect(DateFormatter.formatShort(DateTime(2024, 12, 25)),
+            equals('Dec 25'));
       });
 
       test('formats single digit days correctly', () {
@@ -33,8 +36,10 @@ void main() {
       });
 
       test('formats date correctly for different years', () {
-        expect(DateFormatter.formatLong(DateTime(2023, 5, 10)), equals('May 10, 2023'));
-        expect(DateFormatter.formatLong(DateTime(2025, 9, 7)), equals('Sep 7, 2025'));
+        expect(DateFormatter.formatLong(DateTime(2023, 5, 10)),
+            equals('May 10, 2023'));
+        expect(DateFormatter.formatLong(DateTime(2025, 9, 7)),
+            equals('Sep 7, 2025'));
       });
 
       test('formats leap year dates correctly', () {
@@ -68,12 +73,14 @@ void main() {
     group('format', () {
       test('includes year when includeYear is true', () {
         final date = DateTime(2024, 6, 15);
-        expect(DateFormatter.format(date, includeYear: true), equals('Jun 15, 2024'));
+        expect(DateFormatter.format(date, includeYear: true),
+            equals('Jun 15, 2024'));
       });
 
       test('excludes year when includeYear is false', () {
         final date = DateTime(2024, 6, 15);
-        expect(DateFormatter.format(date, includeYear: false), equals('Jun 15'));
+        expect(
+            DateFormatter.format(date, includeYear: false), equals('Jun 15'));
       });
 
       test('includes year by default', () {
@@ -85,7 +92,8 @@ void main() {
     group('formatRelative', () {
       test('returns "Today" for same date', () {
         final now = DateTime.now();
-        final today = DateTime(now.year, now.month, now.day, 8, 30, 0); // Same day, different time
+        final today = DateTime(
+            now.year, now.month, now.day, 8, 30, 0); // Same day, different time
         expect(DateFormatter.formatRelative(today), equals('Today'));
       });
 
@@ -104,7 +112,8 @@ void main() {
       test('returns correct format for multiple days ago', () {
         final now = DateTime.now();
         final threeDaysAgo = DateTime(now.year, now.month, now.day - 3);
-        expect(DateFormatter.formatRelative(threeDaysAgo), equals('3 days ago'));
+        expect(
+            DateFormatter.formatRelative(threeDaysAgo), equals('3 days ago'));
       });
 
       test('returns correct format for future dates', () {
@@ -125,7 +134,8 @@ void main() {
     group('formatForChart', () {
       test('returns same as formatShort', () {
         final date = DateTime(2024, 7, 20);
-        expect(DateFormatter.formatForChart(date), equals(DateFormatter.formatShort(date)));
+        expect(DateFormatter.formatForChart(date),
+            equals(DateFormatter.formatShort(date)));
         expect(DateFormatter.formatForChart(date), equals('Jul 20'));
       });
     });
@@ -133,7 +143,8 @@ void main() {
     group('formatForOrder', () {
       test('returns same as formatLong', () {
         final date = DateTime(2024, 7, 20);
-        expect(DateFormatter.formatForOrder(date), equals(DateFormatter.formatLong(date)));
+        expect(DateFormatter.formatForOrder(date),
+            equals(DateFormatter.formatLong(date)));
         expect(DateFormatter.formatForOrder(date), equals('Jul 20, 2024'));
       });
     });
@@ -174,8 +185,18 @@ void main() {
     group('consistency across all months', () {
       test('all months format correctly', () {
         final expectedMonths = [
-          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec'
         ];
 
         for (int month = 1; month <= 12; month++) {
@@ -189,7 +210,7 @@ void main() {
     group('performance considerations', () {
       test('handles multiple rapid calls efficiently', () {
         final dates = List.generate(100, (i) => DateTime(2024, 1, i % 28 + 1));
-        
+
         expect(() {
           for (final date in dates) {
             DateFormatter.formatShort(date);

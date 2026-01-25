@@ -40,9 +40,9 @@ class DateFormatter {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final dateToCompare = DateTime(date.year, date.month, date.day);
-    
+
     final difference = today.difference(dateToCompare).inDays;
-    
+
     if (difference == 0) {
       return 'Today';
     } else if (difference == 1) {

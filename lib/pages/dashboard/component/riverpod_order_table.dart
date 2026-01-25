@@ -317,32 +317,55 @@ class RiverpodOrderTable extends ConsumerWidget {
   }
 
   Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
+    // Handle enum-like status format (e.g., "paymentStatus.paid")
+    final statusValue = status.toLowerCase().contains('.')
+        ? status.toLowerCase().split('.').last
+        : status.toLowerCase();
+
+    switch (statusValue) {
       case 'completed':
       case 'paid':
-        return const Color(0xFF059669);
+      case 'paymentcompleted':
+        return const Color(0xFF059669); // Green for paid/completed
       case 'pending':
-        return const Color(0xFFF59E0B);
+      case 'paymentpending':
+        return const Color(0xFFF59E0B); // Orange for pending
       case 'failed':
       case 'cancelled':
-        return const Color(0xFFDC2626);
+      case 'paymentfailed':
+        return const Color(0xFFDC2626); // Red for failed/cancelled
       case 'processing':
-        return const Color(0xFF3B82F6);
+        return const Color(0xFF3B82F6); // Blue for processing
       default:
-        return const Color(0xFF6B7280);
+        return const Color(0xFF6B7280); // Gray for unknown status
     }
   }
 
   String _getStatusDisplayName(String status) {
-    switch (status.toLowerCase()) {
+    // Handle enum-like status format (e.g., "paymentStatus.paid")
+    final statusValue = status.toLowerCase().contains('.')
+        ? status.toLowerCase().split('.').last
+        : status.toLowerCase();
+
+    switch (statusValue) {
       case 'paymentcompleted':
+      case 'completed':
+      case 'paid':
         return 'Paid';
       case 'paymentpending':
+      case 'pending':
         return 'Pending';
       case 'paymentfailed':
+      case 'failed':
         return 'Failed';
+      case 'cancelled':
+        return 'Cancelled';
+      case 'processing':
+        return 'Processing';
       default:
-        return status;
+        return statusValue.replaceAll('payment', '').isEmpty
+            ? statusValue
+            : statusValue.replaceAll('payment', '');
     }
   }
 

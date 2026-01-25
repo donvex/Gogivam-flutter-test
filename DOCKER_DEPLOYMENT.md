@@ -27,19 +27,19 @@ This guide explains how to deploy the Flutter web application using Docker.
 
 1. Build and start the application:
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 
 2. To run in detached mode (background):
    ```bash
-   docker-compose up -d --build
+   docker compose up -d --build
    ```
 
 3. Access the application at `http://localhost:4240`
 
 4. To stop the application:
    ```bash
-   docker-compose down
+   docker compose down
    ```
 
 ## Docker Image Details
